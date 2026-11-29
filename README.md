@@ -37,21 +37,34 @@ Provided by [RTM (`rtm.cc`)](https://rtm.cc) • [GitHub Repository](https://git
 
 ---
 
-## Local Development
+## Launch the Website Locally
 
+### Development Mode (with hot reload)
 ```bash
 npm install
-npm test
 npm run dev
 ```
+Then open **http://localhost:5173/** in your browser (or run `npx vite --host 127.0.0.1 --port 5173` and open **http://127.0.0.1:5173/**).
 
-Build the production website:
+### Production Preview Mode (matches GitHub Pages build)
 ```bash
+npm install
 npm run build
+npm run preview
 ```
+Then open **http://localhost:4173/** in your browser.
 
-Sync web assets into the Android Capacitor project:
+> **Tip**: Browsers allow webcam access on `http://localhost` and `http://127.0.0.1` without HTTPS. If you expose the dev server over LAN (`--host 0.0.0.0`), image upload/paste works everywhere, while live camera scanning requires HTTPS or `localhost`.
+
+### Tests & Android Sync
 ```bash
+# Run unit tests
+npm test
+
+# Typecheck
+npm run lint
+
+# Build web assets and sync into the Android Capacitor project
 npm run cap:sync
 ```
 
