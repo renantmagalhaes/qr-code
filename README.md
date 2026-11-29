@@ -1,6 +1,6 @@
 # ShieldQR — Open-Source, Ad-Free QR Reader & Generator
 
-Provided by [RTM (`rtm.cc`)](https://rtm.cc) • [GitHub Repository](https://github.com/renantmagalhaes/ShieldQR)
+Provided by [RTM (`rtm.cc`)](https://rtm.cc) • [GitHub Repository](https://github.com/renantmagalhaes/qr-code)
 
 **ShieldQR** is a privacy-first, zero-ad, open-source (MIT) QR code reader and generator available both as a **Web App (GitHub Pages)** and an **Android App (APK)** built from the same auditable TypeScript codebase.
 
@@ -76,7 +76,10 @@ Workflow: [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml)
 
 1. **Test & Build**: Runs `npm test` and `npm run build` on pushes and PRs to `main`.
 2. **Deploy Website**: Deploys `dist/` to **GitHub Pages** on pushes to `main`.
-   > **One-time GitHub repo setup**: Go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
+   > **One-time GitHub repo setup**:
+   > - Go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
+   > - Under **Settings → Pages → Custom domain**, enter `qrcode.rtm.cc` and click **Save**, then enable **Enforce HTTPS** once the certificate is issued.
+   > - In your DNS provider for `rtm.cc`, add a `CNAME` record: `qrcode` → `renantmagalhaes.github.io`.
 3. **Build & Release Android APK**: Builds the APK with Gradle and publishes it to **GitHub Releases** (`latest` on `main`, or versioned on `v*` tags) plus as a workflow artifact.
    - Works out-of-the-box with a debug-signed APK (`ShieldQR-debug.apk`).
    - Optional release signing: add repository secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD` to automatically build and publish `ShieldQR-release.apk`.

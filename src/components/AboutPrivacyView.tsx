@@ -36,7 +36,7 @@ export function AboutPrivacyView() {
       Icon: Code2,
       title: 'MIT Open Source',
       description:
-        'Inspect, fork, audit, and build from source on GitHub (renantmagalhaes/ShieldQR).',
+        'Inspect, fork, audit, and build from source on GitHub (renantmagalhaes/qr-code).',
     },
   ];
 
@@ -64,7 +64,7 @@ export function AboutPrivacyView() {
             </a>
           </span>
           <a
-            href="https://github.com/renantmagalhaes/ShieldQR"
+            href="https://github.com/renantmagalhaes/qr-code"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-semibold bg-slate-900 hover:bg-slate-800 text-slate-100 border border-slate-700 transition"

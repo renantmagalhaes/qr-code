@@ -96,7 +96,7 @@ export function GeneratorView({ onGenerated, onInspectPayload }: GeneratorViewPr
   const [activeType, setActiveType] = useState<QrGeneratorType>('url');
 
   const [urlForm, setUrlForm] = useState<UrlForm>({
-    url: 'https://github.com/renantmagalhaes/ShieldQR',
+    url: 'https://github.com/renantmagalhaes/qr-code',
     stripTrackers: true,
   });
   const [textForm, setTextForm] = useState<TextForm>({ text: '' });

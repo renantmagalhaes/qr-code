@@ -96,7 +96,7 @@ export function App() {
 
           <div className="flex items-center gap-2">
             <a
-              href="https://github.com/renantmagalhaes/ShieldQR"
+              href="https://github.com/renantmagalhaes/qr-code"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 transition"
@@ -106,7 +106,7 @@ export function App() {
             </a>
             {!isNativeApp() && (
               <a
-                href="https://github.com/renantmagalhaes/ShieldQR/releases/latest"
+                href="https://github.com/renantmagalhaes/qr-code/releases/latest"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition"
@@ -187,7 +187,7 @@ export function App() {
           </span>
           <span aria-hidden="true">•</span>
           <a
-            href="https://github.com/renantmagalhaes/ShieldQR"
+            href="https://github.com/renantmagalhaes/qr-code"
             target="_blank"
             rel="noopener noreferrer"
             className="text-slate-300 hover:text-white underline underline-offset-2"
