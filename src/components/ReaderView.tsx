@@ -26,6 +26,7 @@ export function ReaderView({ initialAnalysis, onDecoded }: ReaderViewProps) {
   const rafRef = useRef<number | null>(null);
   const scanningActiveRef = useRef(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const reportRef = useRef<HTMLDivElement | null>(null);
 
   const [cameraRunning, setCameraRunning] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
@@ -36,11 +37,19 @@ export function ReaderView({ initialAnalysis, onDecoded }: ReaderViewProps) {
   const [manualText, setManualText] = useState('');
   const [analysis, setAnalysis] = useState<SecurityAnalysis | null>(initialAnalysis ?? null);
 
+  const scrollToReport = useCallback(() => {
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      reportRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }, []);
+
   useEffect(() => {
     if (initialAnalysis) {
       setAnalysis(initialAnalysis);
+      scrollToReport();
     }
-  }, [initialAnalysis]);
+  }, [initialAnalysis, scrollToReport]);
 
   const stopCamera = useCallback(() => {
     scanningActiveRef.current = false;
@@ -69,8 +78,9 @@ export function ReaderView({ initialAnalysis, onDecoded }: ReaderViewProps) {
       const result = analyzeQrPayload(raw);
       setAnalysis(result);
       onDecoded(result);
+      scrollToReport();
     },
-    [onDecoded, stopCamera],
+    [onDecoded, scrollToReport, stopCamera],
   );
 
   const startCamera = useCallback(
@@ -219,10 +229,24 @@ export function ReaderView({ initialAnalysis, onDecoded }: ReaderViewProps) {
     const result = analyzeQrPayload(manualText);
     setAnalysis(result);
     onDecoded(result);
+    scrollToReport();
   };
 
   return (
     <div className="space-y-5">
+      {/* Security Inspection Output — shown at top immediately on scan */}
+      {analysis && (
+        <div ref={reportRef} className="scroll-mt-32">
+          <SecurityReportCard
+            analysis={analysis}
+            onScanAgain={() => {
+              setAnalysis(null);
+              void startCamera(facingMode);
+            }}
+          />
+        </div>
+      )}
+
       {/* Camera + Upload Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Camera Scanner */}
@@ -404,17 +428,6 @@ export function ReaderView({ initialAnalysis, onDecoded }: ReaderViewProps) {
           </form>
         </div>
       </div>
-
-      {/* Security Inspection Output */}
-      {analysis && (
-        <SecurityReportCard
-          analysis={analysis}
-          onScanAgain={() => {
-            setAnalysis(null);
-            void startCamera(facingMode);
-          }}
-        />
-      )}
     </div>
   );
 }
