@@ -2,7 +2,12 @@
 
 Provided by [RTM (`rtm.cc`)](https://rtm.cc) • [GitHub Repository](https://github.com/renantmagalhaes/qr-code)
 
-**ShieldQR** is a privacy-first, zero-ad, open-source (MIT) QR code reader and generator available both as a **Web App (GitHub Pages)** and an **Android App (APK)** built from the same auditable TypeScript codebase.
+> ### 🌐 Live Website: **[https://qrcode.rtm.cc](https://qrcode.rtm.cc)**
+> ### 📱 Android APK: **[Download Latest Release](https://github.com/renantmagalhaes/qr-code/releases/latest)**
+
+**ShieldQR** is a privacy-first, zero-ad, open-source (MIT) QR code reader and generator available at **[qrcode.rtm.cc](https://qrcode.rtm.cc)** and as an **Android App (APK)** built from the same auditable TypeScript codebase.
+
+![ShieldQR Web & Mobile Preview](docs/preview.png)
 
 ## Features
 
